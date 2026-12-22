@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-deep: #1E40AF;
+  --color-brand-bright: #2563EB;
+  --color-brand-soft: #EFF6FF;
+  --color-surface-canvas: #F3F4F6;
+  --color-surface-card: #FFFFFF;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    background-color: #E8EEF5;
+  }
+
+  button,
+  a,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes screenFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastPop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes modalRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mascotBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes progressScale {
+  from {
+    transform: scaleX(0.06);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes splitLeftCurtain {
+  0% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  18% {
+    transform: translateX(-4%) rotate(-0.8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-112%) rotate(-3deg);
+    opacity: 0.92;
+  }
+}
+
+@keyframes splitRightCurtain {
+  0% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  18% {
+    transform: translateX(4%) rotate(0.8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(112%) rotate(3deg);
+    opacity: 0.92;
+  }
+}
+
+@keyframes splitSeamGlow {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scaleY(0.2);
+  }
+  25% {
+    opacity: 1;
+    transform: translateX(-50%) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(4) scaleY(1.05);
+  }
+}
+
+@keyframes homeRevealScale {
+  from {
+    opacity: 0.6;
+    transform: scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-screen-in {
+  animation: screenFadeSlide 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-toast-in {
+  animation: toastPop 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-in {
+  animation: modalRise 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes shrimpFloat {
+  0%, 100% {
+    transform: translate(0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate(-8px, -11px) rotate(4deg);
+  }
+}
+
+@keyframes squidBob {
+  0%, 100% {
+    transform: translate(0, 0) rotate(6deg);
+  }
+  50% {
+    transform: translate(7px, -14px) rotate(-5deg);
+  }
+}
+
+@keyframes bubbleRise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.7);
+  }
+  30% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-48px) scale(1.1);
+  }
+}
+
+.animate-mascot-bob {
+  animation: mascotBob 1600ms ease-in-out infinite;
+}
+
+.animate-shrimp-float {
+  animation: shrimpFloat 1800ms ease-in-out infinite;
+}
+
+.animate-squid-bob {
+  animation: squidBob 1950ms ease-in-out infinite;
+}
+
+.animate-bubble-rise {
+  animation: bubbleRise 1750ms ease-out infinite;
+}
+
+.animate-progress-fill {
+  transform-origin: left center;
+  animation: progressScale 2050ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-split-left {
+  animation: splitLeftCurtain 950ms cubic-bezier(0.72, 0, 0.24, 1) forwards;
+}
+
+.animate-split-right {
+  animation: splitRightCurtain 950ms cubic-bezier(0.72, 0, 0.24, 1) forwards;
+}
+
+.animate-seam-glow {
+  animation: splitSeamGlow 620ms ease-out forwards;
+}
+
+.animate-home-reveal {
+  animation: homeRevealScale 750ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-screen-in,
+  .animate-toast-in,
+  .animate-modal-in,
+  .animate-mascot-bob,
+  .animate-shrimp-float,
+  .animate-squid-bob,
+  .animate-bubble-rise,
+  .animate-progress-fill,
+  .animate-split-left,
+  .animate-split-right,
+  .animate-seam-glow,
+  .animate-home-reveal {
+    animation: none;
+  }
+}

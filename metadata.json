@@ -1,0 +1,6 @@
+{
+  "name": "수산시장GO",
+  "description": "포항 죽도시장의 실시간 수산물 재고·품질을 방문 전에 파악하고, 투명한 리뷰로 헛걸음을 방지하는 모바일 플랫폼",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
